@@ -1,5 +1,8 @@
 # EX-NO14-HASH-ALGORITHM
 
+REG NO:212225040382
+NAME:SANTHOSH SIVAKUMAR
+
 ## AIM:
 To implement HASH ALGORITHM
 
@@ -27,9 +30,45 @@ To implement HASH ALGORITHM
 
 
 ## Program:
+```
+#include <stdio.h>
 
+void computeHash(char message[], unsigned char *hash)
+{
+    *hash = 0;
+    for (int i = 0; message[i] != '\0'; i++)
+        *hash = (*hash ^ message[i]) + message[i];
+}
+
+int main()
+{
+    char message[256];
+    unsigned char hash;
+    unsigned int received;
+
+    printf("Enter the message: ");
+    scanf("%255s", message);
+
+    computeHash(message, &hash);
+
+    printf("Computed Hash (in hex): %02x\n", hash);
+
+    printf("Enter the received hash (in hex): ");
+    scanf("%x", &received);
+
+    if (hash == received)
+        printf("Hash verification successful. Message is unchanged.\n");
+    else
+        printf("Hash verification failed. Message has been altered.\n");
+
+    return 0;
+}
+```
 
 ## Output:
+
+<img width="1917" height="703" alt="image" src="https://github.com/user-attachments/assets/105f40d0-e8fc-42e3-bcb8-0f7a007fa13e" />
+
 
 ## Result:
 The program is executed successfully.
